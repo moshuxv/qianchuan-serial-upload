@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "千川串行上传助手",
+  "version": "9.1.0",
+  "description": "千川视频库逐个串行上传：每个传完自动点确定入库；尺寸等校验失败自动跳过不重试；每传完几个自动刷新页面释放内存防浏览器崩溃；已上传过的不重复上传；Material Design 3 界面。",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://qianchuan.jinritemai.com/*",
+        "https://*.jinritemai.com/*",
+        "https://*.oceanengine.com/*"
+      ],
+      "js": ["inject.js"],
+      "world": "MAIN",
+      "run_at": "document_start",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "https://qianchuan.jinritemai.com/*",
+        "https://*.jinritemai.com/*",
+        "https://*.oceanengine.com/*"
+      ],
+      "css": ["panel.css"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ]
+}
